@@ -1,0 +1,11 @@
+// DEPOIS DE ADICIONAR O CÓDIGO ACIMA, MODIFIQUE A CHAMADA DO GROQ:
+// Localize esta seção (linha ~270):
+
+                AIModelType.GROQ_LLAMA_70B -> {
+                    aiRepository.sendToGroq(
+                        apiKey = currentSettings.groqApiKey,
+                        messages = messageHistory,
+                        webSearchContext = webSearchContext,
+                        imageContext = imageContext  // 🎯 ADICIONE ESTA LINHA!
+                    )
+                }

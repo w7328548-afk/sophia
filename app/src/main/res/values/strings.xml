@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Sophia</string>
+    <string name="chat_placeholder">O que você precisa hoje?</string>
+    <string name="send">Enviar</string>
+    <string name="attach">Anexar</string>
+    <string name="settings">Configurações</string>
+    <string name="conversations">Conversas</string>
+    <string name="new_conversation">Nova Conversa</string>
+    <string name="processing">Processando...</string>
+    <string name="thinking_with">Pensando com %s...</string>
+    <string name="searching_web">Pesquisando na web...</string>
+    <string name="reading_pdf">Lendo PDF...</string>
+    <string name="analyzing_image">Analisando imagem...</string>
+    <string name="sources">Fontes</string>
+    <string name="economy_mode">Modo Econômico</string>
+    <string name="api_keys">Chaves de API</string>
+    <string name="appearance">Aparência</string>
+    <string name="data">Dados</string>
+    <string name="export_conversations">Exportar conversas</string>
+    <string name="clear_history">Limpar histórico</string>
+    <string name="welcome_title">Bem-vindo ao Sophia</string>
+    <string name="welcome_subtitle">Seu assistente inteligente e econômico</string>
+</resources>

@@ -1,0 +1,54 @@
+// ADICIONE ESTE BLOCO NO ChatViewModel.kt
+// Localize a linha: "// Envia para a API apropriada" (linha ~267)
+// ADICIONE TODO ESTE CÓDIGO ANTES DELA:
+
+            // 🎯 FLUXO DE DOIS PASSOS: Gemini analisa imagem, Groq responde com contexto
+            val imageContext: String? = if (
+                finalModel.type == AIModelType.GROQ_LLAMA_70B &&
+                attachments.any { it.type == AttachmentType.IMAGE } &&
+                currentSettings.geminiApiKey.isNotBlank()
+            ) {
+                // Passo 1: Gemini analisa a imagem
+                android.util.Log.d("Sophia", "🔍 Iniciando análise de imagem com Gemini...")
+                messageDao.updateMessage(
+                    processingMessage.copy(
+                        id = processingMessageId,
+                        statusMessage = "Analisando imagem com Gemini..."
+                    )
+                )
+
+                val analysisResult = aiRepository.analyzeImageWithGemini(
+                    apiKey = currentSettings.geminiApiKey,
+                    userMessage = userMessage,
+                    attachments = attachments,
+                    fileProcessor = fileProcessor
+                )
+
+                if (analysisResult.isSuccess) {
+                    val context = analysisResult.getOrNull()
+                    android.util.Log.d("Sophia", "✅ Análise concluída! Descrição: ${context?.take(100)}...")
+                    
+                    // Passo 2: Atualiza status para processamento com Groq
+                    messageDao.updateMessage(
+                        processingMessage.copy(
+                            id = processingMessageId,
+                            statusMessage = "Processando resposta com Groq..."
+                        )
+                    )
+                    context
+                } else {
+                    android.util.Log.w("Sophia", "⚠️ Falha na análise de imagem: ${analysisResult.exceptionOrNull()?.message}")
+                    messageDao.updateMessage(
+                        processingMessage.copy(
+                            id = processingMessageId,
+                            statusMessage = "Falha ao analisar imagem. Respondendo sem contexto visual..."
+                        )
+                    )
+                    null
+                }
+            } else null
+
+            // Log do contexto de imagem
+            if (imageContext != null) {
+                android.util.Log.d("Sophia", "📸 Contexto de imagem será usado pelo Groq")
+            }

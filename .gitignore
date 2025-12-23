@@ -1,0 +1,38 @@
+# Android/Java/Kotlin
+.gradle/
+/local.properties
+/.idea/
+*.iml
+.build/
+**/build/
+*.apk
+*.ap_
+*.dex
+*.class
+*.log
+gradle-app.setting
+
+# Kotlin/IntelliJ
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+
+# Keystore
+*.jks
+*.keystore
+
+# Misc
+.DS_Store
+*.swp
+*~
+
+# Android Studio specific
+captures/
+externalNativeBuild/
+.cxx/
+
+# Jetpack Compose preview
+.compose/
+
